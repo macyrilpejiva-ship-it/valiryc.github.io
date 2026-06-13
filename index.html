@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Portfolio of Ma. Cyril Noceda Peji — Virtual Assistant, Administrative Support, Graphic Design"/>
+  <title>Ma. Cyril Noceda Peji — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     All content is generated from data.js
+     You only need to edit data.js to update
+     your portfolio — no HTML editing needed!
+══════════════════════════════════════════ -->
+
+<nav id="nav"></nav>
+
+<main>
+  <section id="hero"></section>
+  <section id="about"></section>
+  <section id="skills"></section>
+  <section id="services"></section>
+  <section id="experience"></section>
+  <section id="contact"></section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data.js"></script>
+<script>
+// ── Renders every section from PORTFOLIO data ──
+
+const D = PORTFOLIO;
+
+// Helper: create element with innerHTML
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html) e.innerHTML = html;
+  return e;
+}
+
+// ── NAV ──────────────────────────────────────
+document.getElementById('nav').innerHTML = `
+  <div class="wrapper">
+    <span class="nav-name">${D.nameShort}</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>`;
+
+// ── HERO ─────────────────────────────────────
+document.getElementById('hero').innerHTML = `
+  <div class="wrapper">
+    <span class="hero-tag">${D.tagline}</span>
+    <h1>${D.headline[0]}<br>${D.headline[1]}</h1>
+    <p class="hero-sub">${D.heroSub}</p>
+    <a class="hero-cta" href="#contact">Get in Touch</a>
+  </div>`;
+
+// ── ABOUT ────────────────────────────────────
+const bioHtml   = D.about.bio.map(p => `<p>${p}</p>`).join('');
+const detailHtml = D.about.details.map(d => `
+  <div class="detail-item">
+    <div class="detail-label">${d.label}</div>
+    <div class="detail-value">${d.value}</div>
+  </div>`).join('');
+
+document.getElementById('about').innerHTML = `
+  <div class="wrapper">
+    <span class="eyebrow">Who I Am</span>
+    <div class="rule"></div>
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div class="about-bio">${bioHtml}</div>
+      <div class="about-details">${detailHtml}</div>
+    </div>
+  </div>`;
+
+// ── SKILLS ───────────────────────────────────
+const skillsHtml = D.skills.map(g => `
+  <div class="skill-group">
+    <div class="skill-group-title">${g.group}</div>
+    <ul class="skill-list">
+      ${g.items.map(i => `<li>${i}</li>`).join('')}
+    </ul>
+  </div>`).join('');
+
+document.getElementById('skills').innerHTML = `
+  <div class="wrapper">
+    <span class="eyebrow">What I Know</span>
+    <div class="rule"></div>
+    <h2>Key Skills</h2>
+    <div class="skills-grid">${skillsHtml}</div>
+  </div>`;
+
+// ── SERVICES ─────────────────────────────────
+const servicesHtml = D.services.map(s => `
+  <div class="card">
+    <div class="card-icon">${s.icon}</div>
+    <div class="card-title">${s.title}</div>
+    <p class="card-desc">${s.desc}</p>
+  </div>`).join('');
+
+document.getElementById('services').innerHTML = `
+  <div class="wrapper">
+    <span class="eyebrow">What I Offer</span>
+    <div class="rule"></div>
+    <h2>Services</h2>
+    <div class="cards-grid">${servicesHtml}</div>
+  </div>`;
+
+// ── EXPERIENCE ───────────────────────────────
+const expHtml = D.experience.map(e => `
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">${e.role}</span>
+      <span class="exp-date">${e.date}</span>
+    </div>
+    <div class="exp-company">${e.company}</div>
+    <ul class="exp-bullets">
+      ${e.bullets.map(b => `<li>${b}</li>`).join('')}
+    </ul>
+  </div>`).join('');
+
+document.getElementById('experience').innerHTML = `
+  <div class="wrapper">
+    <span class="eyebrow">My Journey</span>
+    <div class="rule"></div>
+    <h2>Experience</h2>
+    ${expHtml}
+  </div>`;
+
+// ── CONTACT ──────────────────────────────────
+const C = D.contact;
+
+document.getElementById('contact').innerHTML = `
+  <div class="wrapper">
+    <span class="eyebrow">Let's Work Together</span>
+    <div class="rule"></div>
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:${C.email}">${C.email}</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Availability</div>
+          <div class="contact-value">${C.availability}</div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-item">
+          <div class="contact-label">Platforms</div>
+          <div class="contact-value">${C.platforms}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+// ── FOOTER ───────────────────────────────────
+document.getElementById('footer').innerHTML = `
+  <div class="wrapper">
+    <p>© ${D.year} ${D.name} &nbsp;·&nbsp; All rights reserved</p>
+  </div>`;
+</script>
+</body>
+</html>
